@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CLIX Motos</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            background: #0f1115;
+            color: #e1e1e1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header{
+            background: #161920;
+            color: white;
+            padding: 16px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ff5722;
+        }
+
+        .logo{
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo span{
+            color: #ff5722;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-home {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 8px 14px;
+            border-radius: 4px;
+            border: 1px solid #2a2e39;
+            transition: all 0.2s;
+        }
+
+        .btn-home:hover {
+            color: #fff;
+            border-color: #ff5722;
+            background: rgba(255, 87, 34, 0.1);
+        }
+
+        /* MAIN CONTAINER */
+        .container{
+            width: 88%;
+            max-width: 1200px;
+            margin: 40px auto;
+            flex: 1;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #2a2e39;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-title h2{
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .page-title span {
+            font-size: 12px;
+            color: #888;
+            font-weight: 500;
+        }
+
+        /* DASHBOARD GRID */
+        .dashboard{
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* CARD */
+        .card{
+            background: #161920;
+            border-radius: 8px;
+            padding: 24px 20px;
+            border: 1px solid #2a2e39;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover{
+            transform: translateY(-5px);
+            border-color: #ff5722;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .card-header {
+            margin-bottom: 12px;
+        }
+
+        .card h3{
+            font-size: 16px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .card p{
+            color: #888;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .card a{
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background: #252a34;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-top: 20px;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .card a:hover{
+            background: #ff5722;
+            color: #fff;
+        }
+
+        .card.disabled a {
+            background: #1c2029;
+            color: #555;
+            cursor: not-allowed;
+            pointer-events: none;
+            border: 1px dashed #2a2e39;
+        }
+
+        /* FOOTER */
+        footer{
+            background: #090a0c;
+            color: #666;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            border-top: 1px solid #1c2029;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="/Clix/Homepage" class="logo">CLIX<span>MOTOS</span></a>
+    <div class="nav-actions">
+        <a href="/Clix/Homepage" class="btn-home">← Back to Homepage</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="page-title">
+        <h2>Admin Management System</h2>
+        <span>Control Panel & Modules</span>
+    </div>
+
+    <div class="dashboard">
+
+        <!-- User Panel -->
+        <div class="card">
+            <div class="card-header">
+                <h3>👤 User Panel</h3>
+                <p>Add, view, update, and manage registered customer and staff accounts.</p>
+            </div>
+            <a th:href="@{/Clix/Admin/Allusers}">
+                Open User Panel
+            </a>
+        </div>
+
+        <!-- Product Panel -->
+        <div class="card">
+            <div class="card-header">
+                <h3>🏍️ The Marketplace</h3>
+                <p>Manage motorcycle listings, specs, inventory, and pricing catalog.</p>
+            </div>
+            <a th:href="@{/Clix/Admin/allproducts}">
+                Product Panel
+            </a>
+        </div>
+
+        <!-- Order Panel -->
+        <div class="card">
+            <div class="card-header">
+                <h3>📦 Order Panel</h3>
+                <p>Track test rides, customer purchases, and booking requests.</p>
+            </div>
+            <a th:href="@{/Clix/allbookings}">
+                Manage Orders
+            </a>
+        </div>
+
+        <!-- Reports -->
+        <div class="card disabled">
+            <div class="card-header">
+                <h3>📊 Analytics & Reports</h3>
+                <p>Generate sales insights, inventory trends, and system performance metrics.</p>
+            </div>
+            <a href="#">
+                Coming Soon
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 CLIX Motos Management System | Admin Dashboard
+</footer>
+
+</body>
+</html>

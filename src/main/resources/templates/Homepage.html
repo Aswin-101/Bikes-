@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cLix Motos | Ride The Thrill</title>
+
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body{
+    background: #0f1115;
+    color: #e1e1e1;
+}
+
+/* HEADER */
+
+header{
+    background: #161920;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid #ff5722;
+}
+
+.logo{
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    color: #fff;
+}
+
+.logo span{
+    color: #ff5722;
+}
+
+nav ul{
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a{
+    color: #ccc;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+nav a:hover{
+    color: #ff5722;
+}
+
+.icons{
+    display: flex;
+    gap: 20px;
+}
+
+.icons a{
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.btn-admin {
+    background: #252a34;
+}
+
+.btn-login {
+    border: 1px solid #ff5722;
+    color: #ff5722 !important;
+}
+
+.btn-login:hover {
+    background: #ff5722;
+    color: white !important;
+}
+
+/* HERO */
+
+.hero{
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.7)),
+    url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=1600");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero-content{
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero h1{
+    font-size: 64px;
+    text-transform: uppercase;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.hero p{
+    margin-bottom: 30px;
+    font-size: 20px;
+    color: #ddd;
+}
+
+.hero button{
+    padding: 16px 45px;
+    border: none;
+    background: #ff5722;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: transform 0.2s, background 0.3s;
+}
+
+.hero button:hover{
+    background: #e64a19;
+    transform: translateY(-2px);
+}
+
+/* SECTION */
+
+.section{
+    width: 90%;
+    margin: 60px auto;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #2a2e39;
+    padding-bottom: 10px;
+}
+
+.section h2{
+    font-size: 28px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+}
+
+/* CAROUSEL */
+
+.carousel{
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 0 20px 0;
+}
+
+.carousel::-webkit-scrollbar{
+    height: 6px;
+}
+
+.carousel::-webkit-scrollbar-thumb{
+    background: #ff5722;
+    border-radius: 10px;
+}
+
+.carousel::-webkit-scrollbar-track{
+    background: #161920;
+}
+
+/* CARD */
+
+.card{
+    min-width: 280px;
+    max-width: 280px;
+    background: #161920;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #2a2e39;
+    transition: transform .3s, border-color .3s;
+    position: relative;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+    border-color: #ff5722;
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #ff5722;
+    color: white;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 3px;
+    text-transform: uppercase;
+}
+
+.card img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content{
+    padding: 20px;
+}
+
+.card h3{
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.specs {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 15px;
+}
+
+.price{
+    color: #ff5722;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.card button{
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #252a34;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.card button:hover{
+    background: #ff5722;
+}
+
+/* FOOTER */
+
+footer{
+    background: #090a0c;
+    color: #aaa;
+    margin-top: 80px;
+    padding: 50px 8% 20px;
+    border-top: 1px solid #2a2e39;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col h3 {
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col a {
+    color: #aaa;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.footer-col a:hover {
+    color: #ff5722;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #1c2029;
+    font-size: 14px;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+    <div class="logo">cLix<span>motoS</span></div>
+
+    <nav>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Superbikes</a></li>
+            <li><a href="#">Cruisers</a></li>
+            <li><a href="#">Adventure</a></li>
+            <li><a href="#">E-Bikes</a></li>
+        </ul>
+    </nav>
+
+    <div class="icons">
+        <a href="/Clix/Admin/Panel" class="btn-admin">⚙️ Admin</a>
+        <a href="/Clix/login" class="btn-login">Login</a>
+        <a href="/Clix/signin" style="background:#ff5722; color:white;">Register</a>
+    </div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>Unleash Pure Power</h1>
+        <p>Explore high-performance motorcycles, gear, and custom builds with up to 20% off financing deals.</p>
+        <button>Explore Fleet</button>
+    </div>
+
+</section>
+
+<!-- FEATURED BIKES -->
+
+<section class="section">
+
+<div class="section-header">
+    <h2>Featured Superbikes</h2>
+</div>
+
+<div class="carousel">
+
+<div class="card">
+<span class="badge">Trending</span>
+<img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=500">
+<div class="card-content">
+<h3>Ducati Panigale V4</h3>
+<p class="specs">1103 cc • 214 HP • 198 kg</p>
+<p class="price">$24,995</p>
+<button>Configure & Buy</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1615172282427-9a57ef2d142e?w=500">
+<div class="card-content">
+<h3>Yamaha YZF-R1</h3>
+<p class="specs">998 cc • 200 HP • 201 kg</p>
+<p class="price">$17,999</p>
+<button>Configure & Buy</button>
+</div>
+</div>
+
+<div class="card">
+<span class="badge">Popular</span>
+<img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=500">
+<div class="card-content">
+<h3>Kawasaki Ninja H2</h3>
+<p class="specs">998 cc • 228 HP • 238 kg</p>
+<p class="price">$31,500</p>
+<button>Configure & Buy</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=500">
+<div class="card-content">
+<h3>BMW S1000RR</h3>
+<p class="specs">999 cc • 205 HP • 197 kg</p>
+<p class="price">$18,295</p>
+<button>Configure & Buy</button>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ADVENTURE & CRUISERS -->
+
+<section class="section">
+
+    <div class="section-header">
+        <h2>Featured Superbikes</h2>
+    </div>
+
+    <div class="carousel">
+
+        <div class="card" th:each="product : ${products}">
+
+            <span class="badge">Trending</span>
+
+            <img th:src="${product.imageurl}" alt="Bike">
+
+            <div class="card-content">
+
+                <h3 th:text="${product.name}"></h3>
+
+               <p class="specs">
+                    <span th:text="${product.brand}"></span> •
+                    <span th:text="${product.description}"></span> •
+                     <span th:text="${product.category}"></span>
+            </p>
+
+                <p class="price">
+                    ₹<span th:text="${product.price}"></span>
+                </p>
+
+                
+
+                    <a th:href="@{/Clix/Order/{id}(id=${product.id})}">
+                         <button type="button">Book Now</button>
+                    </a>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ELECTRIC REVOLUTION -->
+
+<section class="section">
+
+    <div class="section-header">
+        <h2>Featured Superbikes</h2>
+    </div>
+
+    <div class="carousel">
+
+        <div class="card" th:each="product : ${products}">
+
+            <span class="badge">Trending</span>
+
+            <img th:src="${product.imageurl}" alt="Bike">
+
+            <div class="card-content">
+
+                <h3 th:text="${product.name}"></h3>
+
+               <p class="specs">
+                    <span th:text="${product.brand}"></span> •
+                    <span th:text="${product.description}"></span> •
+                     <span th:text="${product.category}"></span>
+            </p>
+
+                <p class="price">
+                    ₹<span th:text="${product.price}"></span>
+                </p>
+
+                <form th:action="@{/booking/save}" method="post">
+                    <input type="hidden"
+                           name="productId"
+                           th:value="${product.id}">
+
+                    <button type="submit">
+                        Book Now
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+<div class="copyright">
+    <p>© 2026 Apex Motos Inc. All Rights Reserved.</p>
+</div>
+
+</footer>
+
+</body>
+</html>

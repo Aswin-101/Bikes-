@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Registration • Yíng Huā</title>
+    <!-- Tailwind CSS for layout layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Elegant Chinese Calligraphy Look & Modern Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+SC:wght@300;500;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #060b14; /* Deep midnight-blue ink background */
+            overflow-x: hidden;
+        }
+        
+        .font-serif-china {
+            font-family: 'Noto Serif SC', 'Cinzel', serif;
+        }
+
+        /* Ambient Liquid Glow Blobs - Celestial Blues & Azures */
+        .glow-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            mix-blend-mode: plus-lighter;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.35;
+        }
+        
+        .blob-cyan {
+            background: radial-gradient(circle, #a0c4ff 0%, #0077b6 100%);
+            width: 600px;
+            height: 600px;
+            top: -10%;
+            right: -10%;
+            animation: drift 20s infinite alternate ease-in-out;
+        }
+
+        .blob-sapphire {
+            background: radial-gradient(circle, #1d3557 0%, #03045e 100%);
+            width: 650px;
+            height: 650px;
+            bottom: -15%;
+            left: -10%;
+            animation: drift 25s infinite alternate-reverse ease-in-out;
+        }
+
+        /* Liquid Glassmorphism Container with Premium Imperial Golden Outline */
+        .liquid-glass-container {
+            background: rgba(10, 20, 35, 0.5);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            
+            /* Premium Golden Gradient Border mimicking imperial gold leaf */
+            border: 2px solid transparent;
+            border-image: linear-gradient(135deg, #ffe082 0%, #d4af37 40%, #8a6f27 70%, #f3e5ab 100%) 1;
+            
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(212, 175, 55, 0.08),
+                inset 0 0 20px rgba(160, 196, 255, 0.05);
+            animation: liquid-morph 18s infinite ease-in-out;
+            transition: box-shadow 0.5s ease;
+        }
+
+        .liquid-glass-container:hover {
+            box-shadow: 
+                0 35px 70px rgba(0, 0, 0, 0.7),
+                0 0 50px rgba(212, 175, 55, 0.18),
+                inset 0 0 25px rgba(160, 196, 255, 0.08);
+        }
+
+        /* Fluid Morphing Animation for the Liquid Glass Container */
+        @keyframes liquid-morph {
+            0% { border-radius: 45px 35px 55px 40px; }
+            33% { border-radius: 35px 55px 40px 60px; }
+            66% { border-radius: 55px 40px 60px 35px; }
+            100% { border-radius: 45px 35px 55px 40px; }
+        }
+
+        /* Gentle Drifting for background environment lighting */
+        @keyframes drift {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(40px, -50px) scale(1.06); }
+            100% { transform: translate(-20px, 30px) scale(0.94); }
+        }
+
+        /* Form Glass Field Styles */
+        .glass-input {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: #d4af37; /* Gold focus accent */
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="text-stone-200 min-h-screen flex items-center justify-center relative px-4 py-16">
+
+    <!-- Ambient Glowing Background Blobs -->
+    <div class="glow-blob blob-cyan"></div>
+    <div class="glow-blob blob-sapphire"></div>
+
+    <!-- Background Grid overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:80px_80px] pointer-events-none opacity-30 z-0"></div>
+
+    <!-- Main Wrapper Content -->
+    <div class="relative z-10 w-full max-w-xl">
+        
+        <!-- Top branding branch header -->
+        <div class="flex flex-col items-center justify-center mb-6 text-center">
+            <div class="w-12 h-12 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-cyan-200 font-serif-china text-2xl shadow-inner mb-2">
+                🌸
+            </div>
+            <h1 class="font-serif-china text-sm tracking-[0.4em] uppercase text-cyan-200/70 font-medium">Register your products here</h1>
+        </div>
+
+        <!-- Liquid Glass Form Container -->
+        <div class="liquid-glass-container p-8 md:p-10">
+            
+            <div class="text-center mb-8">
+                <h2 class="font-serif-china text-3xl font-semibold text-white tracking-wide">Product Registration</h2>
+                <p class="text-xs text-stone-400 mt-2 tracking-wide font-light">Enroll a new Product into the Directory</p>
+            </div>
+
+            <!-- Thymeleaf Global Success Alert Message -->
+            <div th:if="${message}" class="mb-6 p-3 bg-emerald-950/40 border border-emerald-500/30 rounded-lg text-sm text-emerald-300 flex items-center space-x-2">
+                <span class="text-base">✦</span>
+                <p th:text="${message}"></p>
+            </div>
+
+            <!-- Main Input Form Context -->
+            <form th:action="@{/Clix/newproduct}" th:object="${prequest}" method="post" class="space-y-4">
+
+                <!-- 2-Column Grid Layout for Desktop Form Balanced Visibility -->
+                <div class="space-y-4">
+                    <!-- Student Name Field -->
+                    <div>
+                        <input type="text" th:field="*{name}" placeholder="Product Name"
+                               class="w-full px-4 py-3 rounded-lg text-stone-200 text-sm glass-input">
+                        <span th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="block text-xs text-rose-400 mt-1 pl-1"></span>
+                    </div>
+
+                    <!-- Product Description Field -->
+                    <div>
+                        <input type="text" th:field="*{description}" placeholder="Product Description"
+                               class="w-full px-4 py-3 rounded-lg text-stone-200 text-sm glass-input">
+                        <span th:if="${#fields.hasErrors('description')}" th:errors="*{description}" class="block text-xs text-rose-400 mt-1 pl-1"></span>
+                    </div>
+
+                    <!-- Brand Field -->
+                    <div>
+                        <input type="text" th:field="*{brand}" placeholder="Product Brand"
+                               class="w-full px-4 py-3 rounded-lg text-stone-200 text-sm glass-input">
+                        <span th:if="${#fields.hasErrors('brand')}" th:errors="*{brand}" class="block text-xs text-rose-400 mt-1 pl-1"></span>
+                    </div>
+
+                    <!-- Course Field -->
+                    <div>
+                        <input type="number" th:field="*{price}" placeholder="Product Price"
+                               class="w-full px-4 py-3 rounded-lg text-stone-200 text-sm glass-input">
+                        <span th:if="${#fields.hasErrors('price')}" th:errors="*{price}" class="block text-xs text-rose-400 mt-1 pl-1"></span>
+                    </div>
+
+
+                <!-- Full Width Address Field -->
+                <div>
+                    <input type="text" th:field="*{category}" placeholder="Product category"
+                           class="w-full px-4 py-3 rounded-lg text-stone-200 text-sm glass-input">
+                    <span th:if="${#fields.hasErrors('category')}" th:errors="*{category}" class="block text-xs text-rose-400 mt-1 pl-1"></span>
+                </div>
+
+                <div>
+                    <input type="text" th:field="*{imageurl}" placeholder=" Add Img URL"
+                           class="w-full px-4 py-3 rounded-lg text-stone-200 text-sm glass-input">
+                    <span th:if="${#fields.hasErrors('imageurl')}" th:errors="*{imageurl}" class="block text-xs text-rose-400 mt-1 pl-1"></span>
+                </div>
+
+
+                <!-- Interactive Action Button Group -->
+                <div class="pt-2 space-y-4">
+                    <button type="submit" 
+                            class="w-full py-3.5 text-sm tracking-widest uppercase font-semibold text-black bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-300 rounded-lg hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                        Register Product
+                    </button>
+                    
+                    <div class="text-center pt-2">
+                        <a th:href="@{/Clix/Homepage}" 
+                           class="inline-block text-xs tracking-widest uppercase text-stone-400 hover:text-amber-300 transition-colors duration-300 border-b border-transparent hover:border-amber-300/40 pb-0.5">
+                            ← Back to Homepage
+                        </a>
+                    </div>
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- Decorative Floating Footer Callout -->
+        <div class="text-center mt-6 text-[10px] tracking-widest text-stone-600 font-serif-china">
+            学而不思则罔 • AGELESS TRADITION
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Apex Motos</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            background: #0f1115;
+            color: #e1e1e1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff5722;
+        }
+
+        .container{
+            width: 100%;
+            max-width: 440px;
+            background: #161920;
+            padding: 28px 25px;
+            border-radius: 8px;
+            border: 1px solid #2a2e39;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h2{
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .form-group {
+            width: 100%;
+            margin-top: 14px;
+        }
+
+        label{
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #aaa;
+            margin-bottom: 6px;
+        }
+
+        input, textarea{
+            width: 100%;
+            padding: 10px 12px;
+            background: #0f1115;
+            border: 1px solid #2a2e39;
+            border-radius: 4px;
+            color: #fff;
+            font-size: 13.5px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 75px;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #ff5722;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            margin-top: 22px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 13.5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:hover{
+            background: #e64a19;
+            transform: translateY(-2px);
+        }
+
+        .error{
+            display: block;
+            color: #ff6b6b;
+            font-size: 11px;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .footer-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .footer-actions a {
+            color: #ff5722;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-actions a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-home {
+            display: inline-block;
+            margin-top: 5px;
+            color: #aaa !important;
+            font-size: 12px;
+            transition: color 0.2s;
+        }
+
+        .btn-home:hover {
+            color: #fff !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="brand-header">
+    <a href="/Clix/Homepage" class="logo">APEX<span>MOTOS</span></a>
+</div>
+
+<div class="container">
+
+    <h2>Create Account</h2>
+
+    <form th:action="@{/Clix/signin}" th:object="${request}" method="post">
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" th:field="*{name}" placeholder="John Doe">
+            <span class="error" th:errors="*{name}"></span>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" th:field="*{age}" placeholder="25">
+                <span class="error" th:errors="*{age}"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" th:field="*{number}" placeholder="+1 234 567 890">
+                <span class="error" th:errors="*{number}"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" th:field="*{email}" placeholder="rider@apexmotos.com">
+            <span class="error" th:errors="*{email}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" th:field="*{password}" placeholder="Create password">
+            <span class="error" th:errors="*{password}"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <textarea th:field="*{Address}" placeholder="Enter shipping address"></textarea>
+            <span class="error" th:errors="*{Address}"></span>
+        </div>
+
+        <button type="submit">Complete Registration</button>
+
+    </form>
+
+    <div class="footer-actions">
+        <div>Already have an account? <a href="/Clix/login">Sign in here</a></div>
+        <a href="/Clix/Homepage" class="btn-home">← Back to Homepage</a>
+    </div>
+
+</div>
+
+</body>
+</html>

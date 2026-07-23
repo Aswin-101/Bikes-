@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Profile</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:450px;
+            margin:40px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        label{
+            display:block;
+            margin-top:10px;
+        }
+
+        input, textarea{
+            width:95%;
+            padding:10px;
+            margin-top:5px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            margin-top:20px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        .error{
+            color:red;
+            font-size:14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Profile</h2>
+
+    <form th:action="@{/Clix/Admin/update}" th:object="${users}" method="post">
+
+        <!-- Hidden ID -->
+        <input type="hidden" th:field="*{id}">
+
+        <label>Name</label>
+        <input type="text" th:field="*{name}">
+        <span class="error" th:errors="*{name}"></span>
+
+        <label>Age</label>
+        <input type="number" th:field="*{age}">
+        <span class="error" th:errors="*{age}"></span>
+
+        <label>Phone Number</label>
+        <input type="text" th:field="*{number}">
+        <span class="error" th:errors="*{number}"></span>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}">
+        <span class="error" th:errors="*{email}"></span>
+
+        <label>Password</label>
+        <input type="password" th:field="*{password}">
+        <span class="error" th:errors="*{password}"></span>
+
+        <label>Address</label>
+        <textarea rows="4" th:field="*{address}"></textarea>
+        <span class="error" th:errors="*{address}"></span>
+
+        <button type="submit">Update Profile</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

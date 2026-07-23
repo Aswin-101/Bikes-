@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Booking | CLIX Motos</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            background: #0f1115;
+            color: #e1e1e1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff5722;
+        }
+
+        .container{
+            width: 100%;
+            max-width: 440px;
+            background: #161920;
+            padding: 28px 25px;
+            border-radius: 8px;
+            border: 1px solid #2a2e39;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h2.title{
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        /* IMAGE STYLING */
+        .product-image-container {
+            width: 100%;
+            height: 220px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #2a2e39;
+            margin-bottom: 18px;
+            background: #0f1115;
+            position: relative;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .product-image-container:hover img {
+            transform: scale(1.03);
+        }
+
+        /* PRODUCT DETAILS */
+        .product-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .specs-grid {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        .spec-item {
+            background: #0f1115;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: 1px solid #2a2e39;
+            color: #aaa;
+        }
+
+        .spec-item strong {
+            color: #ff5722;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .description {
+            font-size: 13px;
+            color: #999;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .price-tag {
+            font-size: 22px;
+            font-weight: 900;
+            color: #ff5722;
+            margin-bottom: 22px;
+            padding-top: 12px;
+            border-top: 1px dashed #2a2e39;
+        }
+
+        /* BUTTONS & ACTIONS */
+        button{
+            width: 100%;
+            padding: 12px;
+            background: #ff5722;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 13.5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        button:hover{
+            background: #e64a19;
+            transform: translateY(-2px);
+        }
+
+        .footer-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .btn-home {
+            display: inline-block;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 12px;
+            transition: color 0.2s;
+        }
+
+        .btn-home:hover {
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="brand-header">
+    <a href="/Clix/Homepage" class="logo">CLIX<span>MOTOS</span></a>
+</div>
+
+<div class="container">
+
+    <h2 class="title">Confirm Booking</h2>
+
+    <div class="product-image-container">
+        <img th:src="${product.imageurl}" alt="Motorcycle Image">
+    </div>
+
+    <h3 class="product-title" th:text="${product.name}"></h3>
+
+    <div class="specs-grid">
+        <div class="spec-item">
+            <strong>Brand</strong>
+            <span th:text="${product.brand}"></span>
+        </div>
+        <div class="spec-item">
+            <strong>Category</strong>
+            <span th:text="${product.category}"></span>
+        </div>
+    </div>
+
+    <p class="description" th:text="${product.description}"></p>
+
+    <div class="price-tag">
+        ₹<span th:text="${product.price}"></span>
+    </div>
+
+    <form th:action="@{/Clix/Order/save}" th:object="${booking}" method="post">
+
+        <input type="hidden" th:field="*{productId}">
+
+        <button type="submit">
+            Confirm Booking
+        </button>
+
+    </form>
+
+    <div class="footer-actions">
+        <a href="/Clix/Homepage" class="btn-home">← Back to Homepage</a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Bookings | CLIX Motos Admin</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            background: #0f1115;
+            color: #e1e1e1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HEADER */
+        header{
+            background: #161920;
+            color: white;
+            padding: 16px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ff5722;
+        }
+
+        .logo{
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .logo span{
+            color: #ff5722;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-home {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 8px 14px;
+            border-radius: 4px;
+            border: 1px solid #2a2e39;
+            transition: all 0.2s;
+        }
+
+        .btn-home:hover {
+            color: #fff;
+            border-color: #ff5722;
+            background: rgba(255, 87, 34, 0.1);
+        }
+
+        /* MAIN CONTAINER */
+        .container{
+            width: 92%;
+            max-width: 1200px;
+            margin: 35px auto;
+            flex: 1;
+        }
+
+        .page-title {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #2a2e39;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-title h2{
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .page-title span {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* TABLE WRAPPER */
+        .table-card {
+            background: #161920;
+            border-radius: 8px;
+            border: 1px solid #2a2e39;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            overflow-x: auto;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th, td{
+            padding: 14px 18px;
+            border-bottom: 1px solid #2a2e39;
+        }
+
+        th{
+            background: #1c2029;
+            color: #aaa;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .price-text {
+            color: #ff5722;
+            font-weight: 700;
+        }
+
+        .id-badge {
+            color: #888;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        /* FORM CONTROLS IN TABLE */
+        .status-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        select {
+            background: #0f1115;
+            color: #fff;
+            border: 1px solid #2a2e39;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        select:focus {
+            border-color: #ff5722;
+        }
+
+        .status-form button {
+            background: #252a34;
+            color: #fff;
+            border: 1px solid #2a2e39;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .status-form button:hover {
+            background: #ff5722;
+            border-color: #ff5722;
+            color: #fff;
+        }
+
+        /* BOTTOM ACTIONS */
+        .footer-actions {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .add-btn {
+            display: inline-block;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .add-btn:hover {
+            color: #fff;
+        }
+
+        /* FOOTER */
+        footer{
+            background: #090a0c;
+            color: #666;
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            border-top: 1px solid #1c2029;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="/Clix/Homepage" class="logo">CLIX<span>MOTOS</span></a>
+    <div class="nav-actions">
+        <a href="/Clix/Homepage" class="btn-home">← Back to Homepage</a>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="page-title">
+        <h2>Order Management</h2>
+        <span>Bike Bookings & Status Updates</span>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Bike</th>
+                    <th>Price</th>
+                    <th>Date</th>
+                    <th>Status Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="booking : ${bookings}">
+                    <td class="id-badge" th:text="${booking.id}">#101</td>
+
+                    <td th:text="${booking.user.name}">John Doe</td>
+
+                    <td style="font-weight: 600; color: #fff;" th:text="${booking.product.name}">Ducati Panigale</td>
+
+                    <td class="price-text">₹<span th:text="${booking.product.price}">25,000</span></td>
+
+                    <td style="color: #aaa;" th:text="${booking.bookingDate}">2026-07-24</td>
+
+                    <td>
+                        <form class="status-form" th:action="@{/Clix/updateStatus}" method="post">
+
+                            <input type="hidden"
+                                   name="bookingId"
+                                   th:value="${booking.id}">
+
+                            <select name="status">
+                                <option
+                                    th:each="status : ${statuses}"
+                                    th:value="${status}"
+                                    th:text="${status}"
+                                    th:selected="${status == booking.status}">
+                                </option>
+                            </select>
+
+                            <button type="submit">Update</button>
+
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer-actions">
+        <a th:href="@{/Clix/Homepage}" class="add-btn">
+            ^ Back to Homepage
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 CLIX Motos Management System | Admin Panel
+</footer>
+
+</body>
+
+</html>
